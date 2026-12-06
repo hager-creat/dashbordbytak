@@ -1,0 +1,86 @@
+:root {
+    --primary: #0f4c75;
+    --secondary: #1b6ca8;
+    --bg: #f4f6f8;
+    --white: #fff;
+    --danger: #e53935;
+    --radius: 12px;
+    --transition: 0.3s;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Tahoma', sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: var(--bg);
+}
+
+.login-section {
+    background: var(--white);
+    padding: 35px 30px;
+    border-radius: var(--radius);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    width: 350px;
+    text-align: center;
+    transition: var(--transition);
+}
+
+.login-section h1 {
+    color: var(--primary);
+    margin-bottom: 25px;
+    font-size: 22px;
+}
+
+.login-section input {
+    width: 100%;
+    padding: 12px 15px;
+    margin: 10px 0;
+    border-radius: var(--radius);
+    border: 1px solid #ccc;
+    font-size: 14px;
+    transition: var(--transition);
+}
+
+.login-section input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 5px rgba(15, 76, 117, 0.4);
+    outline: none;
+}
+
+.login-section button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    border-radius: var(--radius);
+    border: none;
+    background: var(--primary);
+    color: var(--white);
+    font-size: 16px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.login-section button:hover {
+    background: var(--secondary);
+}
+
+#error {
+    margin-top: 12px;
+    font-size: 14px;
+    color: var(--danger);
+}
+
+@media (max-width: 400px) {
+    .login-section {
+        width: 90%;
+        padding: 25px;
+    }
+}

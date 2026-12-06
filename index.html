@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة الأدمن</title>
+    <link rel="stylesheet" href="admin-style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <div class="logo">
+            <h2>لوحة الأدمن</h2>
+        </div>
+        <ul>
+            <li class="active" data-section="sectionProperties">العقارات</li>
+            <li data-section="sectionAdd">إضافة عقار</li>
+            <li data-section="sectionStats">الإحصائيات</li>
+            <li id="logoutBtn">تسجيل خروج</li>
+        </ul>
+    </div>
+
+    <div class="main">
+        <h1 id="pageTitle">العقارات</h1>
+
+        <!-- Section: العقارات -->
+        <div id="sectionProperties" class="section active">
+            <table id="propertiesTable">
+                <thead>
+                    <tr>
+                        <th>النوع</th>
+                        <th>التصنيف</th>
+                        <th>المنطقة</th>
+                        <th>الحي</th>
+                        <th>الشارع</th>
+                        <th>السعر</th>
+                        <th>تعديل</th>
+                        <th>حذف</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+
+        <!-- Section: إضافة عقار -->
+        <div id="sectionAdd" class="section">
+            <form id="propertyForm">
+                <div class="grid">
+                    <select id="type" required>
+                        <option value="">اختر النوع</option>
+                        <option>تمليك</option>
+                        <option>إيجار</option>
+                    </select>
+                    <select id="category" required>
+                        <option value="">اختر التصنيف</option>
+                        <option>شقق</option>
+                        <option>بيوت</option>
+                        <option>فيلات</option>
+                    </select>
+                    <input type="text" id="area" placeholder="المنطقة" required>
+                    <input type="text" id="district" placeholder="الحي" required>
+                    <input type="text" id="street" placeholder="الشارع">
+                    <input type="file" id="images" multiple accept="image/*">
+                    <input type="file" id="videos" multiple accept="video/*">
+                    <input type="number" id="price" placeholder="سعر العقار" required>
+                    <button class="full" type="submit">إضافة العقار</button>
+                </div>
+            </form>
+            <div id="map"></div>
+        </div>
+
+        <!-- Section: الإحصائيات -->
+        <div id="sectionStats" class="section">
+            <div class="stats-cards">
+                <div class="stat">
+                    <h3>الشقق</h3>
+                    <p id="totalApartments">0</p>
+                </div>
+                <div class="stat">
+                    <h3>البيوت</h3>
+                    <p id="totalHouses">0</p>
+                </div>
+                <div class="stat">
+                    <h3>الفيلات</h3>
+                    <p id="totalVillas">0</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+
+</html>
